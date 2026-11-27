@@ -17,12 +17,17 @@ fetched source documents instead of memory.
 
 ## One real decision
 
-I chose a **client-grouped train/test split** over a random one, specifically because a
-random split let my model score 10 points higher at Precision@20 (0.700 vs. 0.600) — not
-because it was actually better, but because it had partially memorized client-specific
-patterns. The grouped split is less flattering and more honest, and it's the number I
-actually trust, because it's the one that predicts how the model performs on a client it's
-never seen — which is the real situation the tool will face.
+I chose a **client-grouped train/test split** over a random one. A grouped split holds
+whole clients out of training, so the score predicts how the model performs on a client
+it has never seen, which is the real situation the tool will face. That is the number I
+trust.
+
+I also need to correct something I wrote earlier. I had claimed that a random split let
+the model score 10 points higher at Precision@20 (0.700 vs. 0.600). When I re-ran the
+notebook, that gap did not reproduce: the random split scored 0.600 at K=20, the same as
+the grouped split (0.600). At K=50 it was 0.560 for the random split and 0.600 for the
+grouped one. I corrected the claim. I still use the grouped split, for the reason above,
+but I cannot show a 10-point gap, and I am not claiming one.
 
 ## One real limitation
 

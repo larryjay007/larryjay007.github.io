@@ -26,9 +26,10 @@ closing note — following the exact same pattern as the two checks already ther
 **Case Study #2: the actual capstone model** (client-grouped decline-prediction model,
 ML-04 through ML-11). Right now the live case study page only shows the two early
 discovery-exercise checks from Week 1-2 — the real, validated capstone work (the honest
-0.600 vs. leaked 1.000 leakage test, the random-vs-grouped validation gap, the empty
-archetype finding) isn't on the portfolio yet, even though it's the strongest, most
-technically substantial work I've done this whole internship.
+0.600 vs. leaked 1.000 leakage test, the correction of my own random-vs-grouped claim
+(an earlier gap that did not reproduce when re-run), the empty archetype finding) isn't
+fully on the portfolio yet, even though it's the strongest, most technically substantial
+work I've done this whole internship.
 
 **Reminder set:** a recurring calendar reminder, two weeks from today, titled "Add capstone
 model as Case Study #2 — case-study.html."

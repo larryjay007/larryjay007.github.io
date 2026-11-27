@@ -21,8 +21,10 @@ output, being told something looked off, and having to actually reconstruct *why
 just accept a fix. That habit — check what would have to be true for this to look right,
 then check if it actually is — ended up being the thread that ran through everything after
 it. It showed up again when a decision tree ignored a feature I expected it to use. It
-showed up when a random train/test split scored 10 points higher than the honest one, and
-I had to explain the gap instead of celebrating the number. It showed up, most sharply, when
+showed up when I re-ran my own validation notebook and found that a 10-point gap I had
+written about between a random and a client-grouped split did not reproduce (random 0.600,
+grouped 0.600 at K=20), so I corrected the write-up instead of keeping the more dramatic
+number. It showed up, most sharply, when
 my own AI agent gave me a real, accurate quote — attributed to a document it had never
 actually fetched. I caught that one myself, by checking instead of trusting.
 

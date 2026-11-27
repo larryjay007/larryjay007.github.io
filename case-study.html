@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Case Study — Lanre Odesanya</title>
-<meta name="description" content="Two real checks: catching a correlation that looked stable for the wrong reason, and a model that ignored a feature I assumed would matter.">
-<meta property="og:title" content="Case Study — Lanre Odesanya">
-<meta property="og:description" content="Two real checks: catching a correlation that looked stable for the wrong reason, and a model that ignored a feature I assumed would matter.">
+<title>Four checks: convincing vs correct. Lanre Odesanya</title>
+<meta name="description" content="Four real checks on ML and AI results, with the actual output: a filter that removed nothing, an ignored feature, a leak test and a wrong source.">
+<meta name="theme-color" content="#F4F2EA">
+<meta property="og:title" content="Four checks: convincing vs correct. Lanre Odesanya">
+<meta property="og:description" content="Four real checks on ML and AI results, with the actual output.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://larryjay007.github.io/case-study.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Case Study — Lanre Odesanya">
-<meta name="twitter:description" content="Two real checks: catching a correlation that looked stable for the wrong reason, and a model that ignored a feature I assumed would matter.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<meta name="twitter:title" content="Four checks: convincing vs correct. Lanre Odesanya">
+<meta name="twitter:description" content="Four real checks on ML and AI results, with the actual output.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.className+=' js';setTimeout(function(){if(!window.__sr)document.documentElement.classList.remove('js')},3000);</script>
 <link rel="stylesheet" href="styles.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-565EG7N5H6"></script>
 <script>
@@ -24,8 +25,10 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Main">
   <div class="wrap">
     <a class="mark" href="index.html">LANRE ODESANYA</a>
     <ul>
@@ -37,120 +40,174 @@
   </div>
 </nav>
 
-<main>
+<main id="main">
 
-<header class="case-header">
+<header class="page-head">
   <div class="wrap">
-    <div class="eyebrow">Case Study 01</div>
-    <h1>The "0 rows removed" result that looked fine — until it wasn't.</h1>
-    <p class="sub">From an early exercise on a 30,000-page anonymized content dataset: a correlation stayed identical before and after a filter. The stable number looked like an answer. It was actually a question I hadn't asked yet.</p>
+    <div class="eyebrow">Case study</div>
+    <h1>Four checks where convincing wasn't correct.</h1>
+    <p class="lede">Each one came from real work. For each I show what I saw, what I questioned, what I found and what I changed. Where there is a screenshot, it is the real output.</p>
   </div>
 </header>
 
-<section class="block">
+<section class="check" id="check-1" aria-labelledby="c1">
   <div class="wrap">
-    <h2>Check 1 — Why didn't the filter change anything?</h2>
+    <div class="check-head"><span class="chk">CHECK 01</span><h2 id="c1">Why didn't the filter change anything?</h2></div>
+    <p class="label" style="margin-bottom:22px">From an early exercise on a 30,000-page anonymized content dataset</p>
 
-    <div class="finding flagged">
+    <div class="finding flagged reveal">
       <span class="tag">What I saw</span>
-      <p>An initial pass measured the correlation between a keyword's search volume and the actual page impressions it produced. The result was near zero (0.001) — search volume barely predicted real traffic.</p>
+      <p>An initial pass measured the correlation between a keyword's search volume and the page impressions it produced. The result was near zero (0.001): search volume barely predicted real traffic.</p>
     </div>
-
-    <div class="finding flagged">
+    <div class="finding flagged reveal">
       <span class="tag">What I questioned</span>
-      <p>The next step was to re-run that same correlation, but restricted to only pages that had recorded at least one real impression — to see if removing "invisible" pages changed the relationship.</p>
+      <p>I re-ran the same correlation, restricted to pages that had at least one real impression, to see whether removing "invisible" pages changed the relationship.</p>
     </div>
-
-    <div class="finding flagged">
+    <div class="finding flagged reveal">
       <span class="tag">What I found</span>
-      <p>The filter removed exactly zero rows. 30,000 pages before, 30,000 pages after. The correlation stayed at 0.001, unchanged.</p>
+      <p>The filter removed exactly zero rows. 30,000 pages before, 30,000 after. The correlation stayed at 0.001.</p>
     </div>
 
-    <figure class="proof-shot">
-      <img src="images/discovery-a-clean.png" alt="Real notebook output showing row counts before and after the filter, and both correlation values, both at 0.001" width="1051" height="497">
-      <figcaption>Actual notebook output — the real numbers behind this finding.</figcaption>
+    <figure class="shot reveal">
+      <div class="shot-frame">
+        <a href="images/discovery-a-clean.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot in a new tab"><img src="images/discovery-a-clean.webp" alt="Real notebook output: Rows before filter: 30000, Rows after filter (impressions_90d greater than 0): 30000, and 27532 valid non-null pairs used in the correlation." width="1051" height="497" loading="lazy" decoding="async"></a>
+        <span class="pen" style="left:3.8%;top:93.5%;width:39.6%;height:3.8%;--d:.3s"><svg viewBox="0 0 220 40" preserveAspectRatio="none"><path d="M14 22C8 8 60 3 112 4c58 1 98 6 96 18-2 12-52 17-100 16C60 37 8 32 12 20c1-5 10-9 20-11"/></svg></span>
+        <span class="callout" style="left:44.6%;top:95.4%" aria-hidden="true">1</span>
+      </div>
+      <figcaption><ol class="legend"><li>Rows before the filter: 30000. Rows after: 30000. Actual notebook output.</li></ol></figcaption>
     </figure>
 
-    <div class="finding verified">
+    <div class="finding reveal">
       <span class="tag">Why it mattered</span>
-      <p>An unchanged result is easy to read as "the relationship holds either way." That reading would have been wrong. The real explanation was structural: this dataset was already pre-filtered to only include pages with measured impressions — there was no zero-impression subset left to remove in the first place.</p>
+      <p>An unchanged result is easy to read as "the relationship holds either way." That reading would have been wrong. The real explanation was structural: this dataset was already filtered to pages with measured impressions, so there was no zero-impression subset left to remove.</p>
     </div>
-
-    <div class="finding verified">
-      <span class="tag">The outcome</span>
-      <p>The write-up was corrected before it went anywhere: not "filtering confirms no relationship," but "the filter was a no-op on this dataset, so this comparison can't confirm anything either way." Less satisfying. More true.</p>
+    <div class="finding reveal">
+      <span class="tag">What I changed</span>
+      <p>I corrected the write-up before it went anywhere. Not "filtering confirms no relationship" but "the filter did nothing on this dataset, so this comparison cannot confirm anything either way." Less satisfying, and more true.</p>
     </div>
   </div>
 </section>
 
-<section class="block">
+<section class="check" id="check-2" aria-labelledby="c2">
   <div class="wrap">
-    <h2>Check 2 — Does a model actually use the feature I hand it?</h2>
+    <div class="check-head"><span class="chk">CHECK 02</span><h2 id="c2">Does a model actually use the feature I hand it?</h2></div>
 
-    <div class="finding flagged">
+    <div class="finding flagged reveal">
       <span class="tag">What I saw</span>
-      <p>A shallow decision tree, trained to flag declining pages, split first on a page's recorded impressions — a reasonable, expected first split.</p>
+      <p>A shallow decision tree, trained to flag declining pages, split first on a page's recorded impressions. A reasonable first split.</p>
     </div>
-
-    <div class="finding flagged">
+    <div class="finding flagged reveal">
       <span class="tag">What I questioned</span>
-      <p>I swapped that feature out for a different one — a page's engagement rate — assuming it was at least as informative, maybe more.</p>
+      <p>I swapped that feature out for a page's engagement rate, assuming it was at least as informative.</p>
     </div>
-
-    <div class="finding verified">
+    <div class="finding reveal">
       <span class="tag">What I found</span>
-      <p>Engagement rate never appeared in either split of the resulting tree. The model preferred two other signals — a page's average search position and its content age — over the feature I'd expected it to lean on.</p>
+      <p>Engagement rate never appeared in either tree. The model preferred two other signals, a page's average search position and its content age, over the feature I had expected it to lean on.</p>
     </div>
 
-    <figure class="proof-shot">
-      <img src="images/decision-tree-comparison.png" alt="Real notebook output showing both printed decision trees side by side, original and with engagement_rate swapped in" width="819" height="547">
-      <figcaption>Both printed trees, original vs. swapped — engagement_rate never appears in either.</figcaption>
+    <figure class="shot reveal">
+      <div class="shot-frame">
+        <a href="images/decision-tree-comparison.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot in a new tab"><img src="images/decision-tree-comparison.webp" alt="Real notebook output: the feature list that includes engagement_rate, then the original and the swapped decision trees. The swapped tree's first split is avg_position, and engagement_rate appears in neither tree." width="819" height="547" loading="lazy" decoding="async"></a>
+        <span class="pen" style="left:24.9%;top:1.3%;width:13%;height:4.6%;--d:.3s"><svg viewBox="0 0 140 36" preserveAspectRatio="none"><path d="M10 20C4 8 36 3 70 4c34 1 62 6 60 15-2 10-34 14-62 13C36 31 4 28 8 18c1-4 8-7 15-8"/></svg></span>
+        <span class="callout" style="left:39.8%;top:3.6%" aria-hidden="true">1</span>
+        <span class="pen" style="left:0;top:77.4%;width:16.8%;height:3.5%;--d:.9s"><svg viewBox="0 0 150 36" preserveAspectRatio="none"><path d="M12 20C6 8 40 3 76 4c36 1 64 6 62 15-2 10-34 14-64 13C40 31 6 28 10 18c1-4 8-7 15-8"/></svg></span>
+        <span class="callout" style="left:18.6%;top:79.2%" aria-hidden="true">2</span>
+      </div>
+      <figcaption><ol class="legend"><li>The feature I handed the model: engagement_rate.</li><li>What the swapped tree split on first: avg_position. Actual notebook output.</li></ol></figcaption>
     </figure>
 
-    <div class="finding verified">
+    <div class="finding reveal">
       <span class="tag">Why it mattered</span>
-      <p>It would have been easy to assume a plausible-sounding feature was doing work just because it was available. The tree's actual structure said otherwise — and the only way to know that was to read it, not just trust that adding a "good" feature helped.</p>
+      <p>It would have been easy to assume a plausible-sounding feature was doing work just because it was available. The tree's structure said otherwise, and the only way to know was to read it, not to trust that adding a "good" feature helped.</p>
     </div>
   </div>
 </section>
 
-<section class="block">
+<section class="check" id="check-3" aria-labelledby="c3">
   <div class="wrap">
-    <p class="closing-note">This is the kind of check I run on every result before I trust it — not "does this look right," but "what would have to be true for this to look right, and is it?" Both checks above came from the same week of work — the habit repeated, unprompted, the second time — which is the actual thing I'm building toward being able to promise.</p>
+    <div class="check-head"><span class="chk">CHECK 03</span><h2 id="c3">If I plant a leak, does my pipeline notice?</h2></div>
+    <p class="label" style="margin-bottom:22px">From my capstone model, built on a 78.8-million-row search-performance warehouse</p>
+
+    <div class="finding flagged reveal">
+      <span class="tag">What I saw</span>
+      <p>My validation pipeline had checks meant to catch data leakage. Checks that have never fired are only a belief that they work.</p>
+    </div>
+    <div class="finding flagged reveal">
+      <span class="tag">What I questioned</span>
+      <p>So I tried to cheat on purpose. I fed it a feature that leaks the answer, and watched what the numbers did.</p>
+    </div>
+    <div class="finding reveal">
+      <span class="tag">What I found</span>
+      <p>Precision@20 jumped from 0.60 to 1.00. A perfect score from a broken setup, and from the outside it looked exactly like a great result. My checks flagged it.</p>
+    </div>
+
+    <div class="visual wide reveal">
+      <span class="label">precision@20</span>
+      <div class="bars" role="img" aria-label="Bar chart. Honest result: 0.60. With the deliberate leak: 1.00. The base rate is 0.52.">
+        <div class="bar-row"><span>Honest</span><span class="bar" style="--v:.6"><i style="transform:scaleX(.6)"></i><span class="base"></span></span><b>0.60</b></div>
+        <div class="bar-row"><span>With the leak</span><span class="bar leak" style="--v:1"><i style="transform:scaleX(1)"></i><span class="base"></span></span><b>1.00</b></div>
+      </div>
+      <p class="bars-note">Dashed line: 0.52, the base rate, roughly what picking pages at random would score.</p>
+    </div>
+
+    <div class="finding reveal">
+      <span class="tag">Why it mattered</span>
+      <p>The honest result, measured on clients the model had never seen, was 0.60 against a base rate of 0.52. That is a modest number. Having seen my checks catch a planted leak, I can say that number was not inflated by that kind of leak. It does not prove there are no others.</p>
+    </div>
   </div>
+</section>
+
+<section class="check" id="check-4" aria-labelledby="c4">
+  <div class="wrap">
+    <div class="check-head"><span class="chk">CHECK 04</span><h2 id="c4">Is the quote real, or is the source?</h2></div>
+    <p class="label" style="margin-bottom:22px">From testing my own LLM agent, a study coach that answers only from fetched documents</p>
+
+    <div class="finding flagged reveal">
+      <span class="tag">What I saw</span>
+      <p>The agent answered a question with a quote and named the document it came from. The answer read well and the quote was accurate.</p>
+    </div>
+    <div class="finding flagged reveal">
+      <span class="tag">What I questioned</span>
+      <p>I checked the quote against the document the agent had named, instead of trusting it.</p>
+    </div>
+    <div class="finding reveal">
+      <span class="tag">What I found</span>
+      <p>The words were real. The source was not: the agent had attributed the quote to a document it had never fetched in that session. The citation was fabricated.</p>
+    </div>
+
+    <div class="visual wide reveal">
+      <span class="label">What I checked</span>
+      <ul class="claim-rows">
+        <li><span class="ic">✓</span><span>The quoted sentence. It was accurate.</span></li>
+        <li><span class="ic bad">✗</span><span>The document it named: <span class="struck">one the agent never fetched in that session.</span></span></li>
+        <li><span class="ic">✓</span><span>The fix: I traced the quote to its real source file, fetched that file, and re-checked the answer with the source in view.</span></li>
+      </ul>
+    </div>
+
+    <div class="finding reveal">
+      <span class="tag">Why it mattered</span>
+      <p>Verification means checking the link between a claim and its source, not only whether the claim sounds right. It also showed that an agent built to avoid this still needs spot-checking. I tested it on a small, fixed set of questions, so I do not claim it is reliable beyond those.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="end-h">
+  <p class="closing" id="end-h">Four checks is a small sample, and I say so. The honest way to test whether I can do this is to give me a result to check. <a href="contact.html"><b>Send me one →</b></a></p>
 </section>
 
 </main>
 
-<footer>
-<div class="wrap">
-    Lanre Odesanya — built plain, on purpose. No framework, no build step.
-
-<div class="badge-wrap">
-<a href="https://internship.flyrank.ai/verify?id=FR-D1-T668H-R789R&first_name=Lanre" target="_blank" rel="noopener noreferrer"
-   aria-label="Verify Lanre Odesanya's FlyRank AI Internship credential"
-   style="box-sizing:border-box;margin:0;padding:0;border:0;background:none;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-style:normal;line-height:1.25;text-transform:none;float:none;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;width:236px;padding:22px;background:#051F21;border:1px solid rgba(255,255,255,0.1);border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,0.35)">
-  <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;display:flex;align-items:center;gap:10px">
-    <svg width="30" height="30" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display:block;flex:none;opacity:1;transform:none;max-width:none"><rect width="96" height="96" rx="22" fill="#54E399" /><path d="M28.2354 74.2202V67.9039C29.6419 68.4369 31.3724 68.7055 33.4311 68.7055C35.3235 68.7055 36.8153 68.2396 37.8979 67.3079C38.9805 66.3762 39.9566 64.8695 40.8218 62.792L42.6887 58.3139L29.8976 29.2879C35.0038 29.2879 39.6028 32.3307 41.5294 36.9893L47.0746 50.3985L56.0126 28.6038C57.9221 23.9452 62.5168 20.894 67.6187 20.894L50.0795 63.5936C48.4556 67.5933 46.5205 70.5102 44.2743 72.3484C42.0281 74.1867 39.1169 75.1058 35.5451 75.1058C32.6212 75.1058 30.1875 74.812 28.2354 74.2244V74.2202Z" fill="#051F21" /></svg>
-    <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55);line-height:1.4">FlyRank AI Internship</span>
-  </span>
-  <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;display:block;height:1px;background:rgba(255,255,255,0.1);margin:18px 0"></span>
-  <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;display:flex;flex-direction:column;gap:6px">
-    <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;font-size:19px;font-weight:600;color:#FFFFFF;letter-spacing:-0.02em;line-height:1.25">Lanre Odesanya</span>
-    <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;font-size:13px;font-weight:600;color:#54E399">Machine Learning</span>
-    <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;font-size:12px;color:rgba(255,255,255,0.55)">July 2026 cohort</span>
-  </span>
-  <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;display:flex;align-items:center;gap:8px;margin-top:18px;padding:10px 12px;background:rgba(84,227,153,0.12);border:1px solid rgba(84,227,153,0.25);border-radius:12px">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display:block;flex:none;opacity:1;transform:none;max-width:none"><circle cx="12" cy="12" r="10" stroke="#54E399" stroke-width="1.5" /><path d="M7.9 12.3l2.8 2.8 5.4-5.8" stroke="#54E399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-    <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;font-size:12.5px;font-weight:600;color:#54E399">Verified credential</span>
-  </span>
-  <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;display:flex;flex-direction:column;gap:5px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1)">
-    <span style="margin:0;padding:0;border:0;background:none;color:inherit;font-weight:400;font-style:normal;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;float:none;font-size:11.5px;color:rgba(255,255,255,0.55)">internship.flyrank.ai/verify ↗</span>
-  </span>
-</a>
-</div>
-</div>
+<footer class="site-foot">
+  <div class="title-block">
+    <div><span class="label">Drawn by</span><p>Lanre Odesanya</p></div>
+    <div><span class="label">Subject</span><p>ML and AI result verification</p></div>
+    <div><span class="label">Status</span><p>FlyRank ML internship completed, Jul 2026 to Sep 2026</p></div>
+    <div><span class="label">Sheet</span><p>A-02 of A-04, Case study</p></div>
+  </div>
+  <p class="foot-line">I check ML and AI results before you rely on them. <a href="mailto:Odesanyalanre3@gmail.com">Odesanyalanre3@gmail.com</a></p>
 </footer>
 
+</div>
+<script src="script.js" defer></script>
 </body>
 </html>
